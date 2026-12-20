@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beyond Frame — Seohyun Lee</title>
+  <meta name="description" content="Beyond Frame — Exploring ideas beyond a single medium. Design, motion & interaction by Seohyun Lee (이서현)." />
+  <meta name="theme-color" content="#F7F7F4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Beyond Frame — Seohyun Lee" />
+  <meta property="og:description" content="Exploring ideas beyond a single medium. Design, motion & interaction." />
+
+  <!-- 폰트: Inter(영문), Noto Sans KR(한글) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<!-- data-view: 현재 페이지(home / about / contact). script.js가 바꿔 줍니다. -->
+<body data-view="home" class="is-intro">
+
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <!-- 화면 전체에 깔리는 12단 모듈 그리드 (장식용 선) -->
+  <div class="gridlines" aria-hidden="true"></div>
+
+  <!-- ===================== 인트로 (최초 접속 시 한 번, 짧게) ===================== -->
+  <div class="intro" id="intro">
+    <p class="intro__title" aria-hidden="true">Beyond<br />Frame.</p>
+    <div class="intro__bar" aria-hidden="true"><i id="introBar"></i></div>
+    <button class="intro__skip" id="introSkip" type="button">Skip</button>
+  </div>
+
+  <!-- ===================== 상단 내비게이션 ===================== -->
+  <header class="hdr" id="hdr">
+    <a class="logo" href="#home" id="logo" aria-label="Seohyun Lee — 홈으로">Seohyun Lee.</a>
+    <nav class="nav" aria-label="주 메뉴">
+      <span class="nav__ind" id="navInd" aria-hidden="true"></span>
+      <a href="#home" data-nav="home">Index</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== HOME ===================== -->
+    <section class="view view--home is-active" id="view-home" data-view="home" aria-label="Index">
+
+      <!-- 제목 영역: 윗줄(메타 · 소개) + 두 줄 제목(Beyond / ◢Frame.) -->
+      <div class="hero" id="hero">
+        <p class="hero__meta" id="heroMeta"></p>
+        <p class="hero__intro" id="heroIntro"></p>
+        <h1 class="name" id="heroName" tabindex="-1" data-fit><!-- script.js가 제목을 채워요 --></h1>
+      </div>
+
+      <!-- 작품 상세 (작품 클릭 시 Index 안에서 전환) -->
+      <article class="detail" id="detail" aria-label="작품 상세" aria-hidden="true">
+        <div class="detail__bar">
+          <span class="detail__pos" id="dFileName"></span>
+          <span class="detail__nav">
+            <button type="button" id="dPrevWork" aria-label="이전 작품">← Previous</button>
+            <button type="button" id="dNextWork" aria-label="다음 작품">Next →</button>
+            <button type="button" class="detail__close" id="dClose" aria-label="닫기 (ESC)">Close</button>
+          </span>
+        </div>
+
+        <div class="detail__grid">
+          <!-- 왼쪽: 이미지/영상 갤러리 -->
+          <div class="gallery" id="gallery">
+            <div class="stage" id="gStage"></div>
+            <button type="button" class="gallery__expand" id="gExpand" aria-label="전체화면으로 크게 보기">
+              <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
+                <path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" fill="none" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+            </button>
+            <div class="gallery__ctrl" id="gCtrl">
+              <span id="gCount" aria-live="polite">1 / 1</span>
+              <button type="button" id="gPrev" aria-label="이전 이미지">←</button>
+              <button type="button" id="gNext" aria-label="다음 이미지">→</button>
+              <span class="gallery__hint hide-sm" aria-hidden="true">Click image to enlarge</span>
+            </div>
+          </div>
+
+          <!-- 오른쪽: 작품 정보 -->
+          <div class="info" id="info">
+            <p class="info__id seq" style="--s:1" id="dId"></p>
+            <h2 class="info__title seq" style="--s:2" id="dTitle" tabindex="-1"></h2>
+            <p class="info__sub seq" style="--s:3" id="dSub"></p>
+            <div id="dBody"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="view view--about" id="view-about" data-view="about" aria-label="About">
+      <div class="about">
+        <header class="about__head">
+          <span class="page-label rv" style="--i:0">About</span>
+          <h2 class="page-big rv" style="--i:1" tabindex="-1" data-fit aria-label="Profile."><span class="line" aria-hidden="true"><i class="tri"></i>Profile.</span></h2>
+          <p class="about__statement rv" style="--i:2" id="aStatement"></p>
+        </header>
+
+        <div class="about__main" id="aMain">
+          <figure class="portrait rv" style="--i:3" id="aPortrait">
+            <div class="portrait__img">
+              <img id="aPhoto" alt="" width="900" height="1125" loading="lazy" decoding="async" />
+            </div>
+          </figure>
+          <dl class="datafile rv" style="--i:3" id="aData"></dl>
+          <div class="about__ko rv" style="--i:4" id="aStatementKo"></div>
+        </div>
+
+        <div class="sec rv" style="--i:5">
+          <h3 class="sec__label">Focus</h3>
+          <ul class="tags" id="aInterests"></ul>
+        </div>
+
+        <div class="sec sec--approach rv" style="--i:6">
+          <h3 class="sec__label">Approach</h3>
+          <div>
+            <p class="quote" id="aPhilo"></p>
+            <p class="about__ko" id="aPhiloKo"></p>
+          </div>
+        </div>
+
+        <div class="sec rv" style="--i:7">
+          <h3 class="sec__label">Selected works</h3>
+          <div>
+            <table class="log" id="aLog">
+              <thead><tr><th>No.</th><th>Project</th><th>Format</th><th>Role</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sec rv" style="--i:8" id="secTools">
+          <h3 class="sec__label">Tools</h3>
+          <div class="tools" id="aTools"></div>
+        </div>
+
+        <footer class="pagefoot">
+          <span id="aFoot"></span>
+          <a href="#contact">Contact <span aria-hidden="true">→</span></a>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT (독립 페이지) ===================== -->
+    <section class="view view--contact" id="view-contact" data-view="contact" aria-label="Contact">
+      <div class="contact">
+        <header class="contact__head">
+          <span class="page-label rv" style="--i:0">Contact</span>
+          <h2 class="contact__big rv" style="--i:1" tabindex="-1" data-fit aria-label="Let's connect.">
+            <span class="contact__line" aria-hidden="true">Let's</span>
+            <span class="contact__line contact__line--2" aria-hidden="true"><i class="tri"></i>Connect.</span>
+          </h2>
+          <p class="contact__note rv" style="--i:2" id="cNote"></p>
+        </header>
+
+        <!-- 연락처 목록: projects.js의 contacts로 생성 (값이 있는 항목만 링크) -->
+        <ul class="links" id="cLinks"></ul>
+
+        <div class="contact__foot rv" style="--i:7">
+          <span id="cFoot"></span>
+          <span>Seoul <b id="clock">--:--</b></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 하단 작품 갤러리 (도크) ===================== -->
+  <div class="dock" id="dock">
+    <div class="dock__inner" id="dockInner">
+      <button class="peek" id="peek" type="button" aria-controls="strip" aria-expanded="true">
+        <span>Selected works</span>
+        <i class="peek__arrow" aria-hidden="true">↑</i>
+      </button>
+      <div class="dock__bar">
+        <h2 class="dock__label" id="selWorks">Selected works (06)</h2>
+        <div class="filters" id="filters" role="group" aria-label="카테고리 필터"></div>
+      </div>
+      <div class="strip" id="strip" role="region" aria-roledescription="carousel" aria-label="작품 갤러리 — 좌우 화살표로 이동, Enter로 열기">
+        <div class="track" id="track"></div>
+      </div>
+      <div class="gal-foot" id="galFoot">
+        <div class="gal-progress" aria-hidden="true"><i id="galMark"></i><i id="galMark2"></i></div>
+        <span class="gal-count" aria-live="polite"><b id="cur">001</b> / <span id="tot">006</span></span>
+        <button type="button" class="gal-btn" id="galPrev" aria-label="이전 작품 보기">←</button>
+        <button type="button" class="gal-btn" id="galNext" aria-label="다음 작품 보기">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 전체화면 감상 모드 (Lightbox) ===================== -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="작품 전체화면 보기" aria-hidden="true">
+    <div class="lb__bg" aria-hidden="true"></div>
+    <div class="lb__bar">
+      <span id="lbTitle"></span>
+      <button type="button" class="lb__close" id="lbClose" aria-label="전체화면 닫기 (ESC)">Close</button>
+    </div>
+    <div class="lb__stage" id="lbStage"></div>
+    <button type="button" class="lb__nav lb__nav--prev" id="lbPrev" aria-label="이전 이미지">←</button>
+    <button type="button" class="lb__nav lb__nav--next" id="lbNext" aria-label="다음 이미지">→</button>
+    <div class="lb__foot">
+      <span id="lbCount" aria-live="polite">1 / 1</span>
+      <span id="lbCaption" class="lb__caption"></span>
+    </div>
+  </div>
+
+  <!-- 마우스 커서 라벨 -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorText">View</span></div>
+
+  <!-- 작품 확대 전환에 쓰이는 임시 레이어 -->
+  <div class="flyer" id="flyer" aria-hidden="true"><img alt="" /></div>
+
+  <!-- 스크립트: 데이터 → 동작 순서로 불러와요 -->
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
